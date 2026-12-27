@@ -1,4 +1,3 @@
--- Quality check 1: row counts per table
 SELECT 'account' AS table_name, COUNT(*) AS n_rows FROM stg_account
 UNION ALL
 SELECT 'card',                  COUNT(*)           FROM stg_card
