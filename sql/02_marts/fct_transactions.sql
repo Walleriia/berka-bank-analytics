@@ -1,4 +1,5 @@
-CREATE TABLE fct_transactions AS
+-- Mart: one row per transaction, enriched with account attributes
+CREATE OR REPLACE TABLE fct_transactions AS
 SELECT
     t.trans_id,
     t.account_id,
@@ -11,7 +12,8 @@ SELECT
     t.transaction_amount,
     t.signed_amount,
     t.account_balance,
-    t.transaction_symbol IN ('interest_credited', 'statement_fee', 'sanction_interest') AS is_bank_generated,
+    -- COALESCE: transactions with no symbol (NULL) are client operations, not bank ones
+    COALESCE(t.transaction_symbol IN ('interest_credited', 'statement_fee', 'sanction_interest'), FALSE) AS is_bank_generated,
     da.opened_at,
     da.district_id,
     da.owner_gender,
