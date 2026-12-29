@@ -1,0 +1,4 @@
+# SQL is a "data" language for GitHub by default and is not counted.
+# Count .sql files so the repo shows SQL as its main language.
+*.sql linguist-detectable=true
+*.sql linguist-language=SQL
