@@ -23,6 +23,15 @@ FROM dim_account da
 LEFT JOIN activated act ON da.account_id = act.account_id;
 
 -- Activation by card ownership
+WITH activated AS (
+    SELECT
+        account_id
+    FROM fct_transactions
+    WHERE transaction_type = 'debit'
+     AND NOT is_bank_generated
+     AND days_since_open <= 30
+     GROUP BY account_id
+)
 SELECT
     da.has_card,
     COUNT(*) AS n_accounts,
